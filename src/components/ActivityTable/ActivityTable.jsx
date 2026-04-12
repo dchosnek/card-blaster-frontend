@@ -14,7 +14,7 @@ function ActivityTable({ show, setShow, sendAlert }) {
   const handleClose = () => setShow(false);
 
   const fetchHistory = () => {
-    fetch('api/v1/card', {
+    fetch('/api/v1/card', {
       credentials: 'include',
     })
       .then((response) => {

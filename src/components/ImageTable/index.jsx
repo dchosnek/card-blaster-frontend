@@ -39,7 +39,7 @@ function ImageTable({ show, setShow, sendAlert }) {
 
     // function to retrieve a list of uploaded images from API
     const fetchImages = () => {
-        fetch('api/v1/images', {
+        fetch('/api/v1/images', {
             credentials: 'include',
         })
             .then((response) => {

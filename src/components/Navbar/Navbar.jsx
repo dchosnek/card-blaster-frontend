@@ -7,7 +7,7 @@ function Navbar({ isAuthenticated, avatarUrl, nickName, setShowRecentActivity, s
 
     const handleLogoutClick = () => {
         // Make a request to the server-side /logout endpoint
-        fetch('auth/logout', { credentials: 'include' }) // Include credentials (cookies)
+        fetch('/auth/logout', { credentials: 'include' }) // Include credentials (cookies)
             .then((response) => {
                 if (response.redirected) {
                     // If the server responds with a redirect, navigate to that URL
@@ -33,7 +33,7 @@ function Navbar({ isAuthenticated, avatarUrl, nickName, setShowRecentActivity, s
                 <div className="d-flex align-items-center">
                     {/* Blaster Icon */}
                     <img
-                        src={`${process.env.PUBLIC_URL}/blaster.png`}
+                        src={`${import.meta.env.BASE_URL}blaster.png`}
                         alt="Blaster Icon"
                         className="blaster-icon"
                     />

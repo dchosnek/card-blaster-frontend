@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Button, Form, Spinner } from 'react-bootstrap';
 import { Typeahead } from 'react-bootstrap-typeahead'; // ES2015
+import Joi from 'joi';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import './JsonForm.css'; // Import the CSS file for additional styling
-const Joi = require('joi');
 
 function cardForm({ roomList, sendAlert }) {
 
@@ -21,7 +21,7 @@ function cardForm({ roomList, sendAlert }) {
         return new Promise((resolve, reject) =>
 
             // Perform a POST request to send the card
-            fetch('api/v1/card', {
+            fetch('/api/v1/card', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

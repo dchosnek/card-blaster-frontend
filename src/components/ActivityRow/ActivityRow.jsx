@@ -10,7 +10,7 @@ function ActivityRow({ entry, deletedMessages, sendAlert, fetchHistory }) {
     // Perform a DELETE request to delete the card
     const handleDelete = (messageId) => {
         setDeleteDisabled(true);    // disable delete button so it can't be pressed again
-        fetch(`api/v1/card/${messageId}`, {method: 'DELETE'})
+        fetch(`/api/v1/card/${messageId}`, {method: 'DELETE'})
         .then((response) => {
             if (response.ok) {
                 sendAlert('Card deleted successfully!', true);
