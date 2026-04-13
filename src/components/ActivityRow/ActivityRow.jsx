@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Button, Spinner } from 'react-bootstrap';
 import { ExclamationTriangle, Person, People, Trash } from 'react-bootstrap-icons';
+import { deleteCard } from '../../lib/api';
 import './ActivityRow.css';
 
 function ActivityRow({ entry, deletedMessages, sendAlert, fetchHistory }) {
@@ -10,7 +11,7 @@ function ActivityRow({ entry, deletedMessages, sendAlert, fetchHistory }) {
     // Perform a DELETE request to delete the card
     const handleDelete = (messageId) => {
         setDeleteDisabled(true);    // disable delete button so it can't be pressed again
-        fetch(`api/v1/card/${messageId}`, {method: 'DELETE'})
+        deleteCard(messageId)
         .then((response) => {
             if (response.ok) {
                 sendAlert('Card deleted successfully!', true);

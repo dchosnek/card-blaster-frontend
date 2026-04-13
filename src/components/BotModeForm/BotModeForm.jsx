@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Alert, Button, Container, Form, Modal, ModalBody, ModalHeader, ModalTitle, Row, Spinner } from 'react-bootstrap';
+import { switchToBotMode } from '../../lib/api';
 
 const BotModeForm = ({ show, setShow, sendAlert, nickName }) => {
 
@@ -18,7 +19,7 @@ const BotModeForm = ({ show, setShow, sendAlert, nickName }) => {
         try {
             // API will return *some* JSON either way... it will either be data
             // or a message if there is an error
-            const response = await fetch(`auth/bot/${botToken}`, { credentials: 'include' });
+            const response = await switchToBotMode(botToken);
             const result = await response.json();
 
             // If the response is okay, then the backend has changed this
@@ -27,7 +28,7 @@ const BotModeForm = ({ show, setShow, sendAlert, nickName }) => {
             // If the resposne is not okay, then display an error and
             // clean up the UI.
             if (response.ok) {
-                window.location.href = `${process.env.PUBLIC_URL}`;
+                window.location.href = import.meta.env.BASE_URL;
             } else {
                 throw new Error(result.message);
             }

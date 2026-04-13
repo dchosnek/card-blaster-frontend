@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Button, Form, Spinner } from 'react-bootstrap';
 import { Upload } from 'react-bootstrap-icons';
+import { uploadImage } from '../../lib/api';
 
 const ImageUpload = ({ sendAlert, fetchImages }) => {
   const [uploading, setUploading] = useState(false);
@@ -28,10 +29,7 @@ const ImageUpload = ({ sendAlert, fetchImages }) => {
       setUploading(true);
 
       // Upload the file
-      const response = await fetch('api/v1/images', {
-        method: 'POST',
-        body: formData,
-      });
+      const response = await uploadImage(formData);
 
       const data = await response.json();
       if (response.ok) {

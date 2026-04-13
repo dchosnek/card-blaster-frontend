@@ -1,13 +1,14 @@
 import React from 'react';
 import { Navbar as BootstrapNavbar, Container, Dropdown } from 'react-bootstrap';
 import { PersonFill } from 'react-bootstrap-icons';
+import { logout } from '../../lib/api';
 import './Navbar.css'; 
 
 function Navbar({ isAuthenticated, avatarUrl, nickName, setShowRecentActivity, setShowUploadedImages, handleLoginClick, setShowBotForm, botMode }) {
 
     const handleLogoutClick = () => {
         // Make a request to the server-side /logout endpoint
-        fetch('auth/logout', { credentials: 'include' }) // Include credentials (cookies)
+        logout()
             .then((response) => {
                 if (response.redirected) {
                     // If the server responds with a redirect, navigate to that URL
@@ -33,7 +34,7 @@ function Navbar({ isAuthenticated, avatarUrl, nickName, setShowRecentActivity, s
                 <div className="d-flex align-items-center">
                     {/* Blaster Icon */}
                     <img
-                        src={`${process.env.PUBLIC_URL}/blaster.png`}
+                        src={`${import.meta.env.BASE_URL}blaster.png`}
                         alt="Blaster Icon"
                         className="blaster-icon"
                     />

@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Button, Form, Spinner } from 'react-bootstrap';
 import { Typeahead } from 'react-bootstrap-typeahead'; // ES2015
+import Joi from 'joi';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import './JsonForm.css'; // Import the CSS file for additional styling
-const Joi = require('joi');
+import { sendCard } from '../../lib/api';
 
 function cardForm({ roomList, sendAlert }) {
 
@@ -21,17 +22,11 @@ function cardForm({ roomList, sendAlert }) {
         return new Promise((resolve, reject) =>
 
             // Perform a POST request to send the card
-            fetch('api/v1/card', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    roomId: room.id,
-                    card: JSON.parse(card), // Convert the card payload string to an object
-                    type: room.type,
-                    roomTitle: room.title,
-                }),
+            sendCard({
+                roomId: room.id,
+                card: JSON.parse(card),
+                type: room.type,
+                roomTitle: room.title,
             })
                 .then(async (response) => {
                     if (!response.ok) {
@@ -85,7 +80,7 @@ function cardForm({ roomList, sendAlert }) {
         version: Joi.number().min(1.2).max(1.3).required(),
         body: Joi.array().min(1).required(),
         actions: Joi.array().optional(),
-    });       // can add .unknown(true) here to allow for more fields
+    }).unknown(true); // allow other fields
 
     useEffect(() => {
         if (card) {

@@ -7,6 +7,7 @@ import ActivityTable from './components/ActivityTable/ActivityTable';
 import ImageTable from './components/ImageTable';
 import ToastManager from './components/ToastManager';
 import BotModeForm from './components/BotModeForm/BotModeForm';
+import { getAuthLoginUrl, getUserDetails, getUserRooms } from './lib/api';
 
 import './App.css';
 
@@ -27,17 +28,13 @@ function App() {
 
   // handler shared with navbar component
   const handleLoginClick = () => {
-    const loginUrl =
-      process.env.NODE_ENV === 'development'
-        ? 'http://localhost:3000/auth/login'
-        : 'auth/login';
-    window.location.href = loginUrl;
+    window.location.href = getAuthLoginUrl();
   };
 
   // get list of rooms the user is currently in
   const fetchRooms = async () => {
     try {
-      const response = await fetch('api/v1/user/rooms', { credentials: 'include' });
+      const response = await getUserRooms();
       const result = await response.json();
       setRoomList(result);
     } catch (error) {
@@ -47,9 +44,7 @@ function App() {
 
   // retrieve session data on page load
   useEffect(() => {
-    fetch('api/v1/user/details', {
-      credentials: 'include',
-    })
+    getUserDetails()
       .then((response) => {
         if (response.status === 200) {
           return response.json();

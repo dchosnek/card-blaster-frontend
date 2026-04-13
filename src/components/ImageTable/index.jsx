@@ -3,6 +3,7 @@ import { Alert, Col, Container, Modal, ModalBody, ModalHeader, ModalTitle, Row, 
 import { BoxArrowUpRight, Copy } from 'react-bootstrap-icons';
 import ImageUpload from '../ImageUpload';
 import ButtonWithTooltipAndPopup from '../ButtonWithTooltipAndPopup';
+import { listImages } from '../../lib/api';
 
 function ImageTable({ show, setShow, sendAlert }) {
 
@@ -39,9 +40,7 @@ function ImageTable({ show, setShow, sendAlert }) {
 
     // function to retrieve a list of uploaded images from API
     const fetchImages = () => {
-        fetch('api/v1/images', {
-            credentials: 'include',
-        })
+        listImages()
             .then((response) => {
                 if (response.status === 200) {
                     return response.json();

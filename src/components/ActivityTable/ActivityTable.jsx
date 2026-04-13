@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Modal, Table } from 'react-bootstrap';
 import ActivityRow from '../ActivityRow/ActivityRow';
+import { listCards } from '../../lib/api';
 import './ActivityTable.css'
 
 function ActivityTable({ show, setShow, sendAlert }) {
@@ -14,9 +15,7 @@ function ActivityTable({ show, setShow, sendAlert }) {
   const handleClose = () => setShow(false);
 
   const fetchHistory = () => {
-    fetch('api/v1/card', {
-      credentials: 'include',
-    })
+    listCards()
       .then((response) => {
         if (response.status === 200) {
           return response.json();
