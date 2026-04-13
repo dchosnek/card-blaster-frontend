@@ -7,7 +7,7 @@ import ActivityTable from './components/ActivityTable/ActivityTable';
 import ImageTable from './components/ImageTable';
 import ToastManager from './components/ToastManager';
 import BotModeForm from './components/BotModeForm/BotModeForm';
-import { getUserDetails, getUserRooms } from './lib/api';
+import { getAuthLoginUrl, getUserDetails, getUserRooms } from './lib/api';
 
 import './App.css';
 
@@ -28,10 +28,7 @@ function App() {
 
   // handler shared with navbar component
   const handleLoginClick = () => {
-    const loginUrl = import.meta.env.DEV
-      ? 'http://localhost:3000/auth/login'
-      : '/auth/login';
-    window.location.href = loginUrl;
+    window.location.href = getAuthLoginUrl();
   };
 
   // get list of rooms the user is currently in
