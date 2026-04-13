@@ -73,6 +73,27 @@ export const deleteCard = (messageId) =>
 // Fetch the list of previously uploaded image assets.
 export const listImages = () => apiFetch('/images');
 
+// Convert the public S3 image URL into the backend's image identifier by
+// stripping the filename extension from the object key.
+const getImageIdFromLink = (imageLink) => {
+  const pathname = new URL(imageLink).pathname;
+  const filename = pathname.split('/').pop() || '';
+
+  return filename.replace(/\.[^.]+$/, '');
+};
+
+// Delete a previously uploaded image by posting its identifier to the backend.
+export const deleteImage = (imageLink) =>
+  apiFetch('/images/delete', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      id: getImageIdFromLink(imageLink),
+    }),
+  });
+
 // Upload an image and let the backend return a public URL for reuse in cards.
 export const uploadImage = (formData) =>
   apiFetch('/images', {

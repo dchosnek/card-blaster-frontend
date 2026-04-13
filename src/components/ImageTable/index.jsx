@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Alert, Col, Container, Modal, ModalBody, ModalHeader, ModalTitle, Row, Table } from 'react-bootstrap';
-import { BoxArrowUpRight, Copy } from 'react-bootstrap-icons';
+import ImageRow from '../ImageRow/ImageRow';
 import ImageUpload from '../ImageUpload';
-import ButtonWithTooltipAndPopup from '../ButtonWithTooltipAndPopup';
 import { listImages } from '../../lib/api';
 
 function ImageTable({ show, setShow, sendAlert }) {
@@ -11,32 +10,6 @@ function ImageTable({ show, setShow, sendAlert }) {
 
     // change the state of the the visibility of the modal
     const handleClose = () => setShow(false);
-
-    // convert the timestamp to local timezone and format it
-    const formatDate = (timestamp) => {
-        if (!timestamp) return 'N/A'; // Handle missing timestamps
-
-        const dateObj = new Date(timestamp); // convert to JavaScript Date object
-        return dateObj.toLocaleString([], {
-            year: 'numeric',
-            month: '2-digit',
-            day: '2-digit',
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit',
-            hour12: true // use AM/PM
-        });
-    };
-
-    // open a link in a new window
-    const openNewTab = (link) => {
-        window.open(link, "_blank");
-    }
-
-    // copy link to clipboard
-    const copyToClipboard = (link) => {
-        navigator.clipboard.writeText(link);
-    }
 
     // function to retrieve a list of uploaded images from API
     const fetchImages = () => {
@@ -98,23 +71,8 @@ function ImageTable({ show, setShow, sendAlert }) {
                             <tbody>
                                 {imageList.map((image, index) => {
                                     return (
-                                        <tr key={index}>
-                                            <td>{formatDate(image.timestamp)}</td>
-                                            <td>{image.filename}</td>
-                                            <td>
-                                                <ButtonWithTooltipAndPopup
-                                                    image={<BoxArrowUpRight />}
-                                                    hint="Show Image"
-                                                    onClick={() => openNewTab(image.link)}
-                                                />
-                                                <ButtonWithTooltipAndPopup
-                                                    image={<Copy />}
-                                                    hint="Copy Link"
-                                                    onClick={() => copyToClipboard(image.link)}
-                                                    popupText="Copied!"
-                                                />
-                                            </td>
-                                        </tr>)
+                                        <ImageRow key={index} image={image} sendAlert={sendAlert} fetchImages={fetchImages} />
+                                    )
                                 })}
                             </tbody>
                         </Table>
