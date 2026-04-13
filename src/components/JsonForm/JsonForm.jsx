@@ -80,7 +80,7 @@ function cardForm({ roomList, sendAlert }) {
         version: Joi.number().min(1.2).max(1.3).required(),
         body: Joi.array().min(1).required(),
         actions: Joi.array().optional(),
-    });       // can add .unknown(true) here to allow for more fields
+    }).unknown(true); // allow other fields
 
     useEffect(() => {
         if (card) {
