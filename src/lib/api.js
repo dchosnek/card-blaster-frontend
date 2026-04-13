@@ -58,10 +58,16 @@ export const sendCard = ({ roomId, card, type, roomTitle }) =>
     }),
   });
 
-// Delete a previously sent card by its stored message identifier.
+// Delete a previously sent card by posting its message identifier to the backend.
 export const deleteCard = (messageId) =>
-  apiFetch(`/card/${encodeURIComponent(encodeURIComponent(messageId))}`, {
-    method: 'DELETE',
+  apiFetch('/card/delete', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      id: messageId,
+    }),
   });
 
 // Fetch the list of previously uploaded image assets.
