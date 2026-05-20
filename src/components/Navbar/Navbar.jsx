@@ -4,7 +4,18 @@ import { PersonFill } from 'react-bootstrap-icons';
 import { logout } from '../../lib/api';
 import './Navbar.css'; 
 
-function Navbar({ isAuthenticated, avatarUrl, nickName, setShowRecentActivity, setShowUploadedImages, handleLoginClick, setShowBotForm, botMode }) {
+function Navbar({
+    isAuthenticated,
+    avatarUrl,
+    nickName,
+    setShowRecentActivity,
+    setShowUploadedImages,
+    handleLoginClick,
+    setShowBotForm,
+    botMode,
+    showSampleCard,
+    onSampleCardClick,
+}) {
 
     const handleLogoutClick = () => {
         // Make a request to the server-side /logout endpoint
@@ -58,6 +69,7 @@ function Navbar({ isAuthenticated, avatarUrl, nickName, setShowRecentActivity, s
                             />
                         </Dropdown.Toggle>
                         <Dropdown.Menu>
+                            {showSampleCard && <Dropdown.Item onClick={onSampleCardClick}>Load Sample</Dropdown.Item>}
                             <Dropdown.Item onClick={handleRecentActivityClick}>Sent Cards</Dropdown.Item>
                             <Dropdown.Item onClick={handleUploadedImagesClick}>Uploaded Images</Dropdown.Item>
                             <Dropdown.Item onClick={handleBotModeClick} hidden={botMode}>Bot mode</Dropdown.Item>

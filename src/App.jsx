@@ -25,10 +25,26 @@ function App() {
   const [showUploadedImages, setShowUploadedImages] = useState(false);
   const [showBotForm, setShowBotForm] = useState(false);
   const [botMode, setBotMode] = useState(false);
+  const [card, setCard] = useState('');
 
   // handler shared with navbar component
   const handleLoginClick = () => {
     window.location.href = getAuthLoginUrl();
+  };
+
+  const handleSampleCardClick = async () => {
+    try {
+      const response = await fetch(`${import.meta.env.BASE_URL}sample-card.json`);
+
+      if (!response.ok) {
+        throw new Error(`Sample card request failed with status ${response.status}`);
+      }
+
+      setCard(await response.text());
+    } catch (error) {
+      console.error('Error loading sample card:', error);
+      toastRef.current?.addToast('Failed to load the sample card.', false);
+    }
   };
 
   // get list of rooms the user is currently in
@@ -80,7 +96,9 @@ function App() {
           setShowUploadedImages={setShowUploadedImages}
           setShowBotForm={setShowBotForm} 
           handleLoginClick={handleLoginClick}
-          botMode={botMode} />
+          botMode={botMode}
+          showSampleCard={card.trim().length === 0}
+          onSampleCardClick={handleSampleCardClick} />
       </Container>
 
       {/* Main Container */}
@@ -91,7 +109,12 @@ function App() {
               isAuthenticated ?
                 <div>
                   <h1>Send a card</h1>
-                  <JsonForm roomList={roomList} sendAlert={(msg,success) => toastRef.current.addToast(msg,success)}/>
+                  <JsonForm
+                    roomList={roomList}
+                    card={card}
+                    setCard={setCard}
+                    sendAlert={(msg,success) => toastRef.current.addToast(msg,success)}
+                  />
                 </div> :
 
                 <div>

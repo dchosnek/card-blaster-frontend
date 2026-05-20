@@ -6,10 +6,9 @@ import 'react-bootstrap-typeahead/css/Typeahead.css';
 import './JsonForm.css'; // Import the CSS file for additional styling
 import { sendCard } from '../../lib/api';
 
-function cardForm({ roomList, sendAlert }) {
+function cardForm({ roomList, card, setCard, sendAlert }) {
 
     // State variables for each form field
-    const [card, setCard] = useState('');
     const [hideSubmit, setHideSubmit] = useState(false);
 
     // State to store the selected room from typeahead
@@ -91,6 +90,8 @@ function cardForm({ roomList, sendAlert }) {
             } catch (error) {
                 setValidJson(false);
             }
+        } else {
+            setValidJson(false);
         }
     }, [card])
 
@@ -106,8 +107,8 @@ function cardForm({ roomList, sendAlert }) {
                         className="form-control-monospace"
                         value={card} // Controlled component binding
                         onChange={(e) => setCard(e.target.value)} // Update state on change
-                        isInvalid={!validJson && card.length}   // highlight in red
-                        isValid={validJson && card.length}      // highlight in green
+                        isInvalid={!validJson && card.length > 0}   // highlight in red
+                        isValid={validJson && card.length > 0}      // highlight in green
                     />
                 </Form.Group>
                 <Form.Group>
