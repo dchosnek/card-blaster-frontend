@@ -39,39 +39,12 @@ Because of that split, the frontend expects the backend to be present and handli
 - Uploaded images modal: lists uploaded images and exposes public links that can be copied or opened.
 - Bot mode modal: lets the user switch outbound sends from "send as me" to "send as this bot".
 
-## Local development
-
-Install dependencies and start the Vite dev server:
-
-```bash
-npm install
-npm run dev
-```
-
-The frontend runs at `http://localhost:4000/cardblaster/`.
-
-For local development, this app expects the backend to be running at `http://localhost:3000`. Vite proxies these routes there:
-
-- `/api`
-- `/auth`
-
-That means browser code should call backend endpoints with root-relative paths such as:
-
-- `/api/v1/user/details`
-- `/api/v1/user/rooms`
-- `/api/v1/card`
-- `/api/v1/images`
-- `/auth/login`
-- `/auth/logout`
-
-Using relative paths like `api/v1/...` will break when the frontend is served under `/cardblaster/`.
-
 ## Frontend architecture notes
 
 - Tooling: Vite
 - UI: React 18 with React Bootstrap
-- Entry point: [src/main.js](/Users/dchosnek/Documents/gitrepos/card-blaster-frontend/src/main.js)
-- API wrapper: [src/lib/api.js](/Users/dchosnek/Documents/gitrepos/card-blaster-frontend/src/lib/api.js)
+- Entry point: src/main.js
+- API wrapper: src/lib/api.js
 - Static public base path: `/cardblaster/`
 
 The frontend is intentionally thin. Most application state comes from the backend, and the frontend mostly handles:
@@ -97,6 +70,33 @@ Uploaded image links are intended to be publicly reachable. Do not upload confid
 
 The app is configured with a base path of `/cardblaster/` in `vite.config.js`.
 If this app is deployed at the root of a web server instead, update the `base` setting there.
+
+## Local development
+
+Install dependencies and start the Vite dev server:
+
+```bash
+npm ci
+npm run dev
+```
+
+The frontend runs at `http://localhost:4000/cardblaster/`.
+
+For local development, this app expects the backend to be running at `http://localhost:3000`. Vite proxies these routes there:
+
+- `/api`
+- `/auth`
+
+That means browser code should call backend endpoints with root-relative paths such as:
+
+- `/api/v1/user/details`
+- `/api/v1/user/rooms`
+- `/api/v1/card`
+- `/api/v1/images`
+- `/auth/login`
+- `/auth/logout`
+
+Using relative paths like `api/v1/...` will break when the frontend is served under `/cardblaster/`.
 
 ## Production build
 
